@@ -1,0 +1,9 @@
+{
+  "error": "ValueError: aggregate energy balance",
+  "capture": "incomplete",
+  "case": "typical hierarchical",
+  "nodes": 10000,
+  "residual_kWh": -0.0000014667457435280085,
+  "limit_kWh": 0.000001,
+  "diagnostic": "Reproduced from unchanged runner, no result written."
+}

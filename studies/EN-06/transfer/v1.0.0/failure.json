@@ -1,0 +1,8 @@
+{
+  "error": "ValueError: producer baseline mismatch",
+  "capture": "incomplete",
+  "case": "heating-cold/baseline/fair proportional/2/3",
+  "unmet_kWh": 2.524916,
+  "producer_unmet_kWh": 2.448639,
+  "diagnostic": "Reproduced from unchanged runner, no holdout generated. Common project.py and source.json remain in transfer/. Paths in original freeze are relative to transfer/."
+}

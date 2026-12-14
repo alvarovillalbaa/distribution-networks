@@ -1,0 +1,63 @@
+{
+  "study": "en06/radial-allocation/1.0.1",
+  "question": "Does feeder-level coordination reduce unmet service under voltage and branch-current limits without increasing total losses relative to centralized and local decisions?",
+  "boundary": "Synthetic balanced radial feeder paths sharing a stiff upstream bus. Node counts exclude the slack. Each six-hour window starts and ends with empty batteries. All three policies face identical profiles, storage positions and network constraints. A local fallback proportionally trims net exchanges on an overloaded feeder until AC-feasible.",
+  "nodes": [
+    33,
+    1000,
+    10000
+  ],
+  "max_feeder_length": 33,
+  "base_kVA": 100,
+  "branch_impedance_pu": [
+    0.00165,
+    0.00065
+  ],
+  "voltage_pu": [
+    0.95,
+    1.05
+  ],
+  "ampacity_pu": 0.94,
+  "event_scenarios": {
+    "typical": [
+      1,
+      0,
+      false
+    ],
+    "forecast_shift": [
+      1,
+      1,
+      false
+    ],
+    "heat_wave": [
+      1.25,
+      1,
+      false
+    ],
+    "outage": [
+      1.25,
+      1,
+      true
+    ]
+  },
+  "scenario_format": [
+    "evening load multiplier",
+    "unannounced peak offset in hours modulo three",
+    "disconnect every seventh feeder in evening hour 2"
+  ],
+  "policies": [
+    "centralized",
+    "local",
+    "hierarchical"
+  ],
+  "storage": {
+    "capacity_kWh": 3,
+    "power_kW": 2,
+    "eta_each": 0.92
+  },
+  "primary": "Compare unserved kWh and wire plus storage losses at 10,000 loads. Additional outputs include curtailment, peak gross import, maximum per-customer shortfall and constraint interventions. Smaller networks are scale diagnostics, not independent samples.",
+  "acceptance": "Independent complex node and line power residual below 1e-8 pu, analytical two-bus test, closed real ledger within 1e-6 kWh, no residual inventory or post-control violations. Report negative and mixed results.",
+  "external_reference": "https://data.openei.org/submissions/2981",
+  "limits": "No SMART-DS model imported. Forecast errors, outage locations, impedance, power factor and controls are sensitivity assumptions. No proof of minimum shedding or grid operating suitability.",
+  "deviation": "1.0.0 failed at 10,000 loads, typical hierarchical case. Tighten the internal AC convergence criterion from 1e-10 to 1e-13 pu. Preserve all original input profiles, controls, ledger thresholds and case assignments. No fresh holdout."
+}
