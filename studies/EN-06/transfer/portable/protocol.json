@@ -1,0 +1,10 @@
+{
+  "study": "en06/supply-transfer/1.0.2",
+  "parent": "en06/supply-transfer/1.0.1",
+  "parent_freeze_sha256": "b8fc9b5035e4270f621b1882cd73420cfa61f301ed6a5bf2bb561e9d6e383a58",
+  "parent_result_sha256": "ea6886741b7bbee51bdc31216edd72d6b1f3f61873d62e69010804ea54dbc2d6",
+  "comparison_ulps": 16,
+  "deviation": "The strict available versus sending-end power comparison can activate the conservative fallback for one rounding step of shortfall. In the successor only, classify a gap of at most 16 binary64 units in the last place of the sending-end requirement as equality. Retain the AC model, all physical tolerances, attribution and ledger checks, seed order, dispatch, demand and node counts.",
+  "scope": "Numerical correction on all previously seen cases. The original results and failed first protocol remain archived. This is not new confirmation.",
+  "validation": "Check a one-step deficit and a material deficit on a constrained path. Recompute the full ledger and require exact result bytes. Retain the original technology, family and complete-service counts by window."
+}

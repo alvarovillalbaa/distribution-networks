@@ -1,0 +1,50 @@
+{
+  "study": "en06/supply-transfer/1.0.0",
+  "files": [
+    "../run.py",
+    "../protocol.json",
+    "source.json",
+    "project.py"
+  ],
+  "question": "Does the EN-03 selected sizing and flexible-source split retain its service and diversity advantage with 10,000 loads under previously unseen hourly weather? How much does dispatching against feasible AC imports instead of unconstrained customer demand change that answer?",
+  "producer_sha256": {
+    "allocation/result.json": "d5755a0b4011b5c856a9ac3e75f54fb92dfe2c8f6f9fa1f05f3f9039623f3e27",
+    "allocation/protocol.json": "d99300d9c3600a6feb833dfdc9f02e63a03b34768854b4b8638ac39ef3e18886",
+    "offers.json": "e48c2fde5c4d1acdb43e950329db69343b21c25ed82303dccc51a4fcf6d1a05f",
+    "protocol.json": "ffb622761fb5690ad204ed9a8b56db87c4db1a8b3c814b881e5974573ca473c1"
+  },
+  "nodes": 10000,
+  "reference": "priority/1/1",
+  "modes": [
+    "bus",
+    "uncoupled",
+    "coupled"
+  ],
+  "new_weather_seeds": [
+    72941,
+    72953,
+    72959,
+    72973,
+    72977,
+    72997,
+    73009,
+    73013
+  ],
+  "weather": "One fixed seed per new 48-hour event. Every 3 hours draw joint solar and wind multipliers with a shared weather component. Draw a new water budget and nuclear output fraction per event. No tape or 4-tuple may match the source schedules. Replicate every tape across the six original EN-04/05 demand profiles. Do not select or refit any model on these cases.",
+  "primary": "Paired counts of complete 48 h windows where every primary family supplies >=1% of electricity delivered at the customer boundary, in coupled mode. Secondary outcomes include mean unmet kWh and losses, including separate wire, storage and curtailment accounting, under every mode. Keep all failures. The 48 matched windows are synthetic stress cases, not independent samples.",
+  "grid": "Replicate EN-03 capacities and service per node with shares and one pooled battery upstream. Preserve EN-06 1.0.1 topology, power factor, voltage and ampacity. Use multiplicity for repeated paths and an identical within-path +/-20% load gradient, normalized to mean one. EN-06's earlier evening storage and onsite PV profiles are replaced. No outside slack energy or grid export.",
+  "tolerances": "First reproduce original 18 windows per allocation at published 1e-6 kWh rounding. Aggregate source-to-load residual below 1e-5 kWh and unmet below 1e-5 kWh to declare complete service. Require valid power flow after curtailment. No thermal comfort inference after a shortfall.",
+  "reference_scale": {
+    "source": "https://www.nrel.gov/docs/fy20osti/71099.pdf#page=18",
+    "table": "SMART-DS slides 18 and 19, tabulated bus and feeder totals, excluding captions",
+    "greensboro": {
+      "buses": 166376,
+      "feeders": 164
+    },
+    "bay_area": {
+      "buses": 3371941,
+      "feeders": 2388
+    }
+  },
+  "limits": "The resource tapes are fresh synthetic holdouts only. Demand, hardware and network assumptions were already exposed. SMART-DS dimensions are a scale check, without importing, fitting or validating feeder physics."
+}
