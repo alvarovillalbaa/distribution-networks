@@ -11,7 +11,13 @@
 | Feeder-aware target | Reference | 15 | 1 | 75.84 | 12.04 |
 | Feeder-aware target | Selected | 16 | 16 | 46.79 | 13.11 |
 
-Mean demand was 914.65 MWh per 48-hour event. Under feeder-aware scheduling, the selected mix served more energy in 27 combinations, tied in 19 and served 0.42 kWh less across the network in each of two. Those two margins are small compared with the accuracy of the fallback procedure. All 16 cold combinations still experienced a deficit. The network alone left 35.94 MWh of demand unserved on average, even before supply scarcity. Further research should compare feeder upgrades and local storage at matched service.
+Mean demand was 914.65 MWh per 48-hour event. Under feeder-aware scheduling, the selected mix served more energy in 27 combinations and tied in 21 at the recorded precision. All 16 cold combinations still experienced a deficit. The network alone left 35.94 MWh of demand unserved on average, even before supply scarcity. Further research should compare feeder upgrades and local storage at matched service.
+
+## Numerical correction
+
+The [1.0.1 archive](result.json) recorded 19 ties and two apparent disadvantages of 0.42 kWh each. A [review of the original replay](https://github.com/alvarovillalbaa/distribution-networks/pull/1) reported a different result on CPython 3.12.3. In the first cold baseline window for seed 72959, lowering available power by one representable step at hour 6 reproduced the reported change in unmet energy from 10.856290 to 10.856331 kWh per node. A strict comparison had triggered another constrained solve even when the supply matched the target to floating-point precision.
+
+[Version 1.0.2](portable/protocol.json) treats gaps up to 16 units in the last place of the sending-end requirement as equality. The runner checks both a one-step perturbation and a real shortfall. All energy audits and service thresholds remain unchanged. Ten of 288 dispatch rows changed at the recorded precision. Both apparent disadvantages became ties. Mean unmet energy for the selected coupled design fell from 46,791.59 to 46,791.36 kWh, with the same service and diversity classifications in every row. The table above rounds both versions to the same values. The successor reuses all exposed cases.
 
 ## Evidence transferred
 
@@ -31,4 +37,4 @@ The [NREL SMART-DS tables, slides 18–19](https://docs.nlr.gov/docs/fy20osti/71
 
 ## Reproduction
 
-Run `python3.12 -B run.py --verify` in this directory. It checks [frozen inputs](freeze.json), recomputes the [registered study](protocol.json) offline, runs the checks and requires byte-identical [results](result.json). The local freeze records identity without independent preregistration. A changed model or cohort needs a successor version.
+Run `python3.12 -B portable/run.py --verify` here. It verifies the [original inputs](freeze.json), archived output and [successor inputs](portable/freeze.json), then requires byte-identical [successor results](portable/result.json). The original command `python3.12 -B run.py --verify` is retained for historical diagnosis. Its output can vary across platforms. The local freezes record identity without independent preregistration.

@@ -11,7 +11,7 @@ Run the following offline checks from this repository using CPython 3.12. Each c
 
 ```sh
 python3.12 -B studies/EN-06/run.py --verify
-python3.12 -B studies/EN-06/transfer/run.py --verify
+python3.12 -B studies/EN-06/transfer/portable/run.py --verify
 ```
 
-The linked reports specify the evidence boundary, input sources and transfer limits.
+The [transfer correction](studies/EN-06/transfer/README.md#numerical-correction) preserves the archived run and changes how the feeder handles roundoff at the dispatch target. The linked reports describe the data sources and limits.
